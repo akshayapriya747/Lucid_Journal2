@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}The Lucid Journal — Where thoughts find their words{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-label"><span></span> A PERSONAL SPACE FOR WORDS</div>
+  <h1>The Lucid<br><em>Journal.</em></h1>
+  <p class="hero-subtitle">Where thoughts find their words.</p>
+  <p class="hero-copy">A little space for stories, thoughts,<br>and everything in between.</p>
+  <a class="button button-dark" href="#writings">Explore Writings <span>↗</span></a>
+  <div class="hero-stamp">EST.<br>WITH<br>WORDS</div>
+</section>
+<section class="writings-section" id="writings">
+  <div class="section-heading">
+    <div><span class="eyebrow">A COLLECTION OF THOUGHTS</span><h2>Latest Writings<span class="mustard-dot">.</span></h2></div>
+    <span class="section-note">READ AT YOUR OWN PACE</span>
+  </div>
+  {% if blogs %}
+  <div class="blog-grid">
+    {% for blog in blogs %}
+    <article class="blog-card">
+      <a class="cover-link" href="{{ url_for('blog_detail', blog_id=blog.id) }}">
+        {% if blog.cover %}<img class="blog-cover" src="{{ url_for('static', filename='covers/' ~ blog.cover) }}" alt="{{ blog.title }}">
+        {% else %}<div class="cover-placeholder"><span>THE LUCID JOURNAL</span><b>{{ loop.index|string.zfill(2) }}</b></div>{% endif %}
+      </a>
+      <div class="card-meta"><span>{{ blog.category or 'PERSONAL THOUGHTS' }}</span><span>{{ blog.created_at[:10] }}</span></div>
+      <h3><a href="{{ url_for('blog_detail', blog_id=blog.id) }}">{{ blog.title }}</a></h3>
+      <p>{{ blog.description or blog.content[:125] ~ ('…' if blog.content|length > 125 else '') }}</p>
+      <a class="read-link" href="{{ url_for('blog_detail', blog_id=blog.id) }}">Read more <span>↗</span></a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><span class="empty-mark">✳</span><h3>Your first story starts here.</h3><p>New writings will find their place on this page soon.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

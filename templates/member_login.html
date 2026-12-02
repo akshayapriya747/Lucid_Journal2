@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Member Login — The Lucid Journal{% endblock %}
+{% block content %}
+<section class="form-page narrow">
+  <span class="eyebrow">YOUR WRITING SPACE</span><h1>Welcome <em>back.</em></h1>
+  <p class="form-intro">Log in to write and manage your blogs.</p>
+  <form method="post" class="panel form-stack">
+    <label>Username or email<input name="identity" type="text" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="button button-dark full" type="submit">Log in ↗</button>
+  </form>
+  <p class="tiny-note">New here? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+</section>
+{% endblock %}

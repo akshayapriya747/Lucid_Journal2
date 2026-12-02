@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — The Lucid Journal{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-heading"><div><span class="eyebrow">YOUR PRIVATE SPACE</span><h1>Welcome back, <em>Admin.</em></h1><p>Everything your journal needs, in one place.</p></div><a class="button button-dark" href="{{ url_for('upload_blog') }}">+ Write a new blog</a></div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>TOTAL BLOGS</span><strong>{{ total }}</strong><small>All your writings</small></div>
+    <div class="stat-card"><span>PUBLISHED</span><strong>{{ published }}</strong><small>Visible to readers</small></div>
+    <div class="stat-card"><span>DRAFTS</span><strong>{{ drafts }}</strong><small>Still in progress</small></div>
+    <div class="stat-card"><span>REGISTERED MEMBERS</span><strong>{{ member_count }}</strong><small>Journal contributors</small></div>
+    <div class="stat-card"><span>UPLOADED FILES</span><strong>{{ file_count }}</strong><small>Your document library</small></div>
+  </div>
+  <div class="admin-actions">
+    <a class="action-card" href="{{ url_for('upload_blog') }}"><span>✎</span><b>Write a new blog</b><small>Create and publish a writing</small><i>↗</i></a>
+    <a class="action-card" href="{{ url_for('manage_files') }}"><span>＋</span><b>Upload a file</b><small>Add a document to your library</small><i>↗</i></a>
+    <a class="action-card" href="{{ url_for('manage_blogs') }}"><span>▤</span><b>Manage writings</b><small>Edit, publish or delete blogs</small><i>↗</i></a>
+    <a class="action-card" href="{{ url_for('manage_members') }}"><span>♙</span><b>Manage members</b><small>View registered contributors</small><i>↗</i></a>
+  </div>
+  <div class="recent-panel"><div class="section-heading"><div><span class="eyebrow">YOUR JOURNAL</span><h2>Recent uploads</h2></div><a class="read-link" href="{{ url_for('manage_blogs') }}">View all ↗</a></div>
+  {% if recent %}<div class="table-wrap"><table><thead><tr><th>TITLE</th><th>DATE</th><th>STATUS</th></tr></thead><tbody>{% for blog in recent %}<tr><td>{{ blog.title }}</td><td>{{ blog.created_at[:10] }}</td><td><span class="status {{ blog.status }}">{{ blog.status }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted">Your writings will appear here after you upload them.</p>{% endif %}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Manage Files — The Lucid Journal{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+  <div class="admin-heading"><div><span class="eyebrow">YOUR DOCUMENT LIBRARY</span><h1>Upload a <em>file.</em></h1><p>Keep useful documents together in one place.</p></div></div>
+  <form method="post" enctype="multipart/form-data" class="panel form-stack compact-form">
+    <label>File title<input name="title" type="text" placeholder="Name this file" required></label>
+    <label>Description<textarea name="description" rows="2" placeholder="A short note about this file (optional)"></textarea></label>
+    <label>Choose file<input name="file" type="file" accept=".pdf,.doc,.docx,.txt" required></label>
+    <button class="button button-dark" type="submit">Upload file ↗</button>
+  </form>
+  <div class="recent-panel"><div class="section-heading"><div><span class="eyebrow">SAVED DOCUMENTS</span><h2>Your files</h2></div></div>
+  {% if files %}<div class="table-wrap"><table><thead><tr><th>FILE</th><th>DESCRIPTION</th><th>DATE</th><th>ACTION</th></tr></thead><tbody>{% for file in files %}<tr><td>{{ file.title }}<small class="file-name">{{ file.filename }}</small></td><td>{{ file.description or '—' }}</td><td>{{ file.created_at[:10] }}</td><td><form method="post" action="{{ url_for('delete_file', file_id=file.id) }}" onsubmit="return confirm('Delete this file?')"><button class="text-danger" type="submit">Delete</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted">No files uploaded yet.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

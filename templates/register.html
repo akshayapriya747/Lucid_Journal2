@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create Account — The Lucid Journal{% endblock %}
+{% block content %}
+<section class="form-page narrow">
+  <span class="eyebrow">JOIN THE JOURNAL</span><h1>Create your <em>space.</em></h1>
+  <p class="form-intro">Become a member and share your words with everyone.</p>
+  <form method="post" class="panel form-stack">
+    <label>Username<input name="username" type="text" minlength="3" autocomplete="username" required></label>
+    <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+    <label>Password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+    <label>Confirm password<input name="confirm_password" type="password" minlength="8" autocomplete="new-password" required></label>
+    <button class="button button-dark full" type="submit">Create account ↗</button>
+  </form>
+  <p class="tiny-note">Already a member? <a href="{{ url_for('member_login') }}">Log in here</a>.</p>
+</section>
+{% endblock %}

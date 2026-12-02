@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Blog' if editing else 'Write a Blog' }} — The Lucid Journal{% endblock %}
+{% block content %}
+<section class="form-page">
+  <a class="back-link" href="{{ url_for('member_dashboard') if member_logged_in else url_for('dashboard') }}">← Back to dashboard</a>
+  <span class="eyebrow">PUT YOUR THOUGHTS INTO WORDS</span>
+  <h1>{{ 'Edit your' if editing else 'Write a new' }} <em>story.</em></h1>
+  <p class="form-intro">Take your time. Every thought deserves a page.</p>
+  <form method="post" enctype="multipart/form-data" class="panel form-stack">
+    <label>Blog title<input name="title" type="text" placeholder="Give your writing a title" value="{{ blog.title if blog else '' }}" required></label>
+    <label>Category<input name="category" type="text" placeholder="e.g. Personal thoughts, Stories, Technology" value="{{ blog.category if blog else '' }}"></label>
+    <label>Short description<textarea name="description" rows="2" placeholder="A small introduction to your writing...">{{ blog.description if blog else '' }}</textarea></label>
+    <label>Your writing<textarea name="content" rows="14" placeholder="Start writing here..." required>{{ blog.content if blog else '' }}</textarea></label>
+    <div class="two-fields">
+      <label>Cover image <small>(optional)</small><input name="cover" type="file" accept=".png,.jpg,.jpeg,.gif,.webp"></label>
+      <label>Attach a document <small>(optional: PDF, DOC, DOCX, TXT)</small><input name="attachment" type="file" accept=".pdf,.doc,.docx,.txt"></label>
+    </div>
+    {% if blog and blog.cover %}<p class="muted">Current cover: {{ blog.cover }}</p>{% endif %}
+    {% if blog and blog.attachment %}<p class="muted">Current attachment: {{ blog.attachment }}</p>{% endif %}
+    <div class="form-buttons"><button class="button button-outline" name="action" value="draft" type="submit">Save as draft</button><button class="button button-dark" name="action" value="publish" type="submit">{{ 'Update & publish' if editing else 'Publish writing' }} ↗</button></div>
+  </form>
+</section>
+{% endblock %}

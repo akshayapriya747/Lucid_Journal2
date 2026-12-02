@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Manage Members — The Lucid Journal{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+  <div class="admin-heading"><div><span class="eyebrow">THE JOURNAL COMMUNITY</span><h1>Registered <em>members.</em></h1><p>View contributors and the number of blogs they have written.</p></div></div>
+  <div class="panel table-panel">
+  {% if members %}<div class="table-wrap"><table><thead><tr><th>USERNAME</th><th>EMAIL</th><th>BLOGS</th><th>JOINED</th><th>ACTION</th></tr></thead><tbody>
+  {% for member in members %}<tr><td class="table-title">{{ member.username }}</td><td>{{ member.email }}</td><td>{{ member.blog_count }}</td><td>{{ member.created_at[:10] }}</td><td><form method="post" action="{{ url_for('delete_member', user_id=member.id) }}" onsubmit="return confirm('Delete this member and all their blogs?')"><button class="text-danger" type="submit">Delete</button></form></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-state"><h3>No members registered yet.</h3></div>{% endif %}
+  </div>
+</section>
+{% endblock %}

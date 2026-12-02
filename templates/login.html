@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — The Lucid Journal{% endblock %}
+{% block content %}
+<section class="form-page narrow">
+  <span class="eyebrow">PRIVATE SPACE</span><h1>Welcome <em>back.</em></h1>
+  <p class="form-intro">Sign in to manage your writings.</p>
+  <form method="post" class="panel form-stack">
+    <label>Username<input name="username" type="text" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="button button-dark full" type="submit">Log in <span>↗</span></button>
+  </form>
+  <p class="tiny-note">This area is reserved for the journal administrator.</p>
+</section>
+{% endblock %}

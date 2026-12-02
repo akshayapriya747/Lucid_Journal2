@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Manage Blogs — The Lucid Journal{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-heading"><div><span class="eyebrow">YOUR WRITING COLLECTION</span><h1>Manage <em>blogs.</em></h1><p>Edit your words or decide when they are ready to be read.</p></div><a class="button button-dark" href="{{ url_for('upload_blog') }}">+ New blog</a></div>
+  <div class="panel table-panel">
+    {% if blogs %}<div class="table-wrap"><table><thead><tr><th>TITLE</th><th>AUTHOR</th><th>CATEGORY</th><th>STATUS</th><th>DATE</th><th>ACTIONS</th></tr></thead><tbody>
+    {% for blog in blogs %}<tr><td class="table-title">{{ blog.title }}</td><td>{{ blog.author_name or 'Admin' }}</td><td>{{ blog.category or '—' }}</td><td><span class="status {{ blog.status }}">{{ blog.status }}</span></td><td>{{ blog.created_at[:10] }}</td><td class="actions"><a href="{{ url_for('edit_blog', blog_id=blog.id) }}">Edit</a>{% if blog.status == 'published' %}<a href="{{ url_for('blog_detail', blog_id=blog.id) }}" target="_blank">View</a>{% endif %}<form method="post" action="{{ url_for('delete_blog', blog_id=blog.id) }}" onsubmit="return confirm('Delete this blog permanently?')"><button class="text-danger" type="submit">Delete</button></form></td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<div class="empty-state"><h3>No writings yet.</h3><p>Create your first blog to see it here.</p></div>{% endif %}
+  </div>
+</section>
+{% endblock %}

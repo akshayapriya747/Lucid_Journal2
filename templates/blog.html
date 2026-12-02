@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ blog.title }} — The Lucid Journal{% endblock %}
+{% block content %}
+<article class="article-page">
+  <a class="back-link" href="{{ url_for('home') }}">← Back to all writings</a>
+  <div class="article-meta"><span>{{ blog.category or 'PERSONAL THOUGHTS' }}</span><span>{{ blog.created_at[:10] }}</span></div>
+  <h1>{{ blog.title }}</h1>
+  {% if blog.description %}<p class="article-description">{{ blog.description }}</p>{% endif %}
+  {% if blog.cover %}<img class="article-cover" src="{{ url_for('static', filename='covers/' ~ blog.cover) }}" alt="{{ blog.title }}">{% endif %}
+  <div class="article-content">{{ blog.content }}</div>
+  {% if blog.attachment %}<a class="button button-outline" href="{{ url_for('download_file', filename=blog.attachment) }}">Download attached file ↓</a>{% endif %}
+  <div class="article-end">— THE END —</div>
+</article>
+{% endblock %}
